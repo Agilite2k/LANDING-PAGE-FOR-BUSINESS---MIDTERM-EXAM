@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SipLab — Milk Tea & Coffee Bar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brown: #3b1f0e;
+      --caramel: #c07941;
+      --cream: #fdf6ee;
+      --pink: #e8b4a0;
+    }
+    body { font-family: 'DM Sans', sans-serif; background-color: var(--cream); color: var(--brown); }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    html { scroll-behavior: smooth; }
+
+    /* Game canvas styling */
+    #gameCanvas {
+      border: 3px solid var(--caramel);
+      border-radius: 12px;
+      background: #1a0a00;
+      display: block;
+      margin: 0 auto;
+      cursor: none;
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav link hover */
+    .nav-link::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: var(--caramel);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .nav-link:hover::after { transform: scaleX(1); }
+
+    /* Card hover */
+    .menu-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(59,31,14,0.15); }
+
+    /* FAQ toggle */
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] summary .arrow { transform: rotate(180deg); }
+    .arrow { transition: transform 0.3s ease; display: inline-block; }
+
+    /* Bubble tea hero illustration */
+    .bubble { animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    .star-bg {
+      background-image: radial-gradient(circle, rgba(192,121,65,0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-[#fdf6ee]/90 backdrop-blur-md border-b border-[#c07941]/20">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🧋</span>
+        <span class="font-bold text-2xl" style="font-family:'Playfair Display',serif; color:var(--brown)">SipLab</span>
+      </div>
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#about" class="nav-link pb-1">About</a></li>
+        <li><a href="#menu" class="nav-link pb-1">Menu</a></li>
+        <li><a href="#mission" class="nav-link pb-1">Mission</a></li>
+        <li><a href="#faq" class="nav-link pb-1">FAQ</a></li>
+        <li><a href="#game" class="nav-link pb-1">Play</a></li>
+      </ul>
+      <a href="#menu" class="hidden md:block px-5 py-2 rounded-full text-sm font-medium text-white" style="background:var(--caramel)">Order Now</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <section class="min-h-screen flex items-center justify-center pt-24 pb-12 px-6 star-bg">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="fade-in">
+        <span class="inline-block text-sm font-medium tracking-widest uppercase mb-4 px-4 py-1 rounded-full border" style="border-color:var(--caramel); color:var(--caramel)">Cavite's Finest Sip</span>
+        <h1 class="text-6xl md:text-7xl leading-tight mb-6" style="color:var(--brown)">
+          Brewed<br/>to <span style="color:var(--caramel)">Delight.</span>
+        </h1>
+        <p class="text-lg leading-relaxed mb-8" style="color:#6b4226; max-width:440px">
+          Handcrafted milk teas, signature coffees, and blended drinks made fresh every sip. No shortcuts — just real ingredients, real flavor.
+        </p>
+        <div class="flex gap-4 flex-wrap">
+          <a href="#menu" class="px-8 py-3 rounded-full text-white font-medium shadow-lg" style="background:var(--caramel)">Explore Menu</a>
+          <a href="#game" class="px-8 py-3 rounded-full font-medium border-2" style="border-color:var(--brown); color:var(--brown)">🎮 Play a Game</a>
+        </div>
+      </div>
+      <!-- Hero illustration -->
+      <div class="flex justify-center fade-in" style="transition-delay:0.2s">
+        <svg width="340" height="420" viewBox="0 0 340 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cup body -->
+          <path d="M90 160 L110 380 Q170 420 230 380 L250 160 Z" fill="#c07941" opacity="0.9"/>
+          <!-- Cup gradient overlay -->
+          <path d="M90 160 L110 380 Q170 420 230 380 L250 160 Z" fill="url(#cupGrad)" opacity="0.5"/>
+          <!-- Cup rim -->
+          <ellipse cx="170" cy="160" rx="82" ry="18" fill="#a05e2a"/>
+          <!-- Straw -->
+          <rect x="163" y="60" width="14" height="160" rx="7" fill="#e8b4a0"/>
+          <!-- Lid -->
+          <ellipse cx="170" cy="160" rx="82" ry="18" fill="#f9c98a" opacity="0.7"/>
+          <ellipse cx="170" cy="157" rx="72" ry="13" fill="#fde9b0"/>
+          <!-- Pearls (tapioca) floating inside -->
+          <circle class="bubble" cx="140" cy="330" r="14" fill="#1a0a00" style="animation-delay:0s"/>
+          <circle class="bubble" cx="170" cy="350" r="12" fill="#1a0a00" style="animation-delay:0.4s"/>
+          <circle class="bubble" cx="200" cy="335" r="13" fill="#1a0a00" style="animation-delay:0.8s"/>
+          <circle class="bubble" cx="152" cy="360" r="10" fill="#3b1f0e" style="animation-delay:0.2s"/>
+          <circle class="bubble" cx="188" cy="358" r="11" fill="#3b1f0e" style="animation-delay:0.6s"/>
+          <!-- Deco sparkles -->
+          <circle cx="60" cy="120" r="6" fill="#c07941" opacity="0.4"/>
+          <circle cx="290" cy="200" r="9" fill="#e8b4a0" opacity="0.5"/>
+          <circle cx="40" cy="280" r="5" fill="#c07941" opacity="0.3"/>
+          <circle cx="310" cy="310" r="7" fill="#e8b4a0" opacity="0.4"/>
+          <!-- Brand text on cup -->
+          <text x="170" y="260" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-weight="700" fill="white" opacity="0.6">SipLab</text>
+          <defs>
+            <linearGradient id="cupGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="white" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="white" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ABOUT / STANDOUT ── -->
+  <section id="about" class="py-24 px-6" style="background:var(--brown)">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-5xl mb-4" style="color:var(--cream)">What Makes Us <span style="color:var(--caramel)">Different</span></h2>
+        <p class="text-lg max-w-xl mx-auto" style="color:#c9a882">We don't just make drinks. We craft experiences you'll crave again and again.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-3xl fade-in" style="background:rgba(255,255,255,0.05); border:1px solid rgba(192,121,65,0.3)">
+          <div class="text-4xl mb-4">🌿</div>
+          <h3 class="text-xl mb-3" style="color:var(--cream)">100% Real Ingredients</h3>
+          <p style="color:#c9a882; line-height:1.7">No artificial flavors or powdered shortcuts. We source fresh milk, real tea leaves, and house-made syrups made daily.</p>
+        </div>
+        <div class="p-8 rounded-3xl fade-in" style="background:rgba(255,255,255,0.05); border:1px solid rgba(192,121,65,0.3); transition-delay:0.1s">
+          <div class="text-4xl mb-4">🔬</div>
+          <h3 class="text-xl mb-3" style="color:var(--cream)">Lab-Precision Brewing</h3>
+          <p style="color:#c9a882; line-height:1.7">Every drink is steeped to the exact second, temperature-controlled and crafted to a recipe. Science + soul in every cup.</p>
+        </div>
+        <div class="p-8 rounded-3xl fade-in" style="background:rgba(255,255,255,0.05); border:1px solid rgba(192,121,65,0.3); transition-delay:0.2s">
+          <div class="text-4xl mb-4">✨</div>
+          <h3 class="text-xl mb-3" style="color:var(--cream)">Fully Customizable</h3>
+          <p style="color:#c9a882; line-height:1.7">Choose your sugar level, milk type, ice preference, and toppings. Over 200 possible combinations — your drink, your way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── MENU / SERVICES ── -->
+  <section id="menu" class="py-24 px-6 star-bg">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-5xl mb-4" style="color:var(--brown)">Our <span style="color:var(--caramel)">Menu</span></h2>
+        <p class="text-lg max-w-xl mx-auto" style="color:#6b4226">From classic milk teas to specialty coffees — there's a SipLab drink for every mood.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Menu cards -->
+        <div class="menu-card bg-white rounded-3xl p-6 shadow-md fade-in">
+          <div class="text-5xl mb-4">🧋</div>
+          <h3 class="text-xl mb-2" style="color:var(--brown)">Classic Milk Tea</h3>
+          <p class="text-sm mb-4" style="color:#6b4226">Black tea with creamy milk and chewy tapioca pearls. The OG. Never gets old.</p>
+          <span class="text-sm font-medium px-3 py-1 rounded-full" style="background:#fde9b0; color:var(--brown)">₱89 – ₱119</span>
+        </div>
+        <div class="menu-card bg-white rounded-3xl p-6 shadow-md fade-in" style="transition-delay:0.1s">
+          <div class="text-5xl mb-4">🍵</div>
+          <h3 class="text-xl mb-2" style="color:var(--brown)">Matcha Latte</h3>
+          <p class="text-sm mb-4" style="color:#6b4226">Ceremonial-grade matcha whisked with oat milk and a hint of honey. Earthy and smooth.</p>
+          <span class="text-sm font-medium px-3 py-1 rounded-full" style="background:#fde9b0; color:var(--brown)">₱99 – ₱129</span>
+        </div>
+        <div class="menu-card bg-white rounded-3xl p-6 shadow-md fade-in" style="transition-delay:0.2s">
+          <div class="text-5xl mb-4">☕</div>
+          <h3 class="text-xl mb-2" style="color:var(--brown)">Brown Sugar Espresso</h3>
+          <p class="text-sm mb-4" style="color:#6b4226">Double-shot espresso over fresh milk with house-made brown sugar syrup drizzle.</p>
+          <span class="text-sm font-medium px-3 py-1 rounded-full" style="background:#fde9b0; color:var(--brown)">₱109 – ₱139</span>
+        </div>
+        <div class="menu-card bg-white rounded-3xl p-6 shadow-md fade-in" style="transition-delay:0.1s">
+          <div class="text-5xl mb-4">🍓</div>
+          <h3 class="text-xl mb-2" style="color:var(--brown)">Strawberry Yakult</h3>
+          <p class="text-sm mb-4" style="color:#6b4226">Real strawberry puree blended with yakult and lychee jelly. Fruity, fizzy, fun.</p>
+          <span class="text-sm font-medium px-3 py-1 rounded-full" style="background:#fde9b0; color:var(--brown)">₱89 – ₱109</span>
+        </div>
+        <div class="menu-card bg-white rounded-3xl p-6 shadow-md fade-in" style="transition-delay:0.2s">
+          <div class="text-5xl mb-4">🍫</div>
+          <h3 class="text-xl mb-2" style="color:var(--brown)">Dark Choco Slush</h3>
+          <p class="text-sm mb-4" style="color:#6b4226">Blended dark chocolate with cream and crushed ice. A dessert disguised as a drink.</p>
+          <span class="text-sm font-medium px-3 py-1 rounded-full" style="background:#fde9b0; color:var(--brown)">₱99 – ₱129</span>
+        </div>
+        <div class="menu-card bg-white rounded-3xl p-6 shadow-md fade-in" style="transition-delay:0.3s">
+          <div class="text-5xl mb-4">🥭</div>
+          <h3 class="text-xl mb-2" style="color:var(--brown)">Mango Cream Cheese</h3>
+          <p class="text-sm mb-4" style="color:#6b4226">Sweet Carabao mango tea topped with our signature cream cheese foam. Filipino pride in a cup.</p>
+          <span class="text-sm font-medium px-3 py-1 rounded-full" style="background:#fde9b0; color:var(--brown)">₱119 – ₱149</span>
+        </div>
+      </div>
+      <div class="text-center mt-10 text-sm" style="color:#6b4226">All drinks available in S (12oz), M (16oz), L (22oz) · Toppings: pearls, nata, jelly, pudding, cream cheese</div>
+    </div>
+  </section>
+
+  <!-- ── MISSION & VISION ── -->
+  <section id="mission" class="py-24 px-6" style="background:#f5e8d8">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-5xl mb-4" style="color:var(--brown)">Our <span style="color:var(--caramel)">Purpose</span></h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="fade-in p-10 rounded-3xl" style="background:var(--brown); color:var(--cream)">
+          <div class="text-4xl mb-4">🎯</div>
+          <h3 class="text-3xl mb-4" style="color:var(--caramel)">Mission</h3>
+          <p class="leading-loose">To serve handcrafted drinks that bring genuine joy — made with honest ingredients, prepared with care, and served with warmth. We exist to make quality beverages accessible to every Filipino, one cup at a time.</p>
+        </div>
+        <div class="fade-in p-10 rounded-3xl" style="background:var(--caramel); color:var(--cream); transition-delay:0.15s">
+          <div class="text-4xl mb-4">🌟</div>
+          <h3 class="text-3xl mb-4">Vision</h3>
+          <p class="leading-loose">To become the most beloved local beverage brand in the Philippines — a place where every community gathers, every occasion is celebrated, and every sip feels like home.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ ── -->
+  <section id="faq" class="py-24 px-6" style="background:var(--cream)">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-16 fade-in">
+        <h2 class="text-5xl mb-4" style="color:var(--brown)">Got <span style="color:var(--caramel)">Questions?</span></h2>
+        <p style="color:#6b4226">We've answered the ones we get asked the most.</p>
+      </div>
+      <div class="space-y-4 fade-in">
+        <details class="bg-white rounded-2xl p-6 shadow-sm group" style="border:1px solid #f0dcc8">
+          <summary class="flex justify-between items-center font-medium text-lg" style="color:var(--brown)">
+            Do you have dairy-free options?
+            <span class="arrow text-xl" style="color:var(--caramel)">▾</span>
+          </summary>
+          <p class="mt-4 leading-relaxed" style="color:#6b4226">Yes! We offer oat milk, soy milk, and almond milk as substitutes for any drink. Just ask when you order and we'll adjust.</p>
+        </details>
+        <details class="bg-white rounded-2xl p-6 shadow-sm" style="border:1px solid #f0dcc8">
+          <summary class="flex justify-between items-center font-medium text-lg" style="color:var(--brown)">
+            Can I customize sweetness and ice levels?
+            <span class="arrow text-xl" style="color:var(--caramel)">▾</span>
+          </summary>
+          <p class="mt-4 leading-relaxed" style="color:#6b4226">Absolutely. Choose from 0%, 25%, 50%, 75%, or 100% sugar, and ice levels from no ice to extra ice. Our drinks are fully yours.</p>
+        </details>
+        <details class="bg-white rounded-2xl p-6 shadow-sm" style="border:1px solid #f0dcc8">
+          <summary class="flex justify-between items-center font-medium text-lg" style="color:var(--brown)">
+            Do you accept GrabFood or Foodpanda orders?
+            <span class="arrow text-xl" style="color:var(--caramel)">▾</span>
+          </summary>
+          <p class="mt-4 leading-relaxed" style="color:#6b4226">Yes, SipLab is available on GrabFood and Foodpanda. Search "SipLab" in your app. Delivery hours are 10 AM – 9 PM daily.</p>
+        </details>
+        <details class="bg-white rounded-2xl p-6 shadow-sm" style="border:1px solid #f0dcc8">
+          <summary class="flex justify-between items-center font-medium text-lg" style="color:var(--brown)">
+            Are there loyalty rewards?
+            <span class="arrow text-xl" style="color:var(--caramel)">▾</span>
+          </summary>
+          <p class="mt-4 leading-relaxed" style="color:#6b4226">Yes! Every 10th drink is on us. Just show your SipLab stamp card (physical or digital via our Facebook page) when you order.</p>
+        </details>
+        <details class="bg-white rounded-2xl p-6 shadow-sm" style="border:1px solid #f0dcc8">
+          <summary class="flex justify-between items-center font-medium text-lg" style="color:var(--brown)">
+            Where are your stores located?
+            <span class="arrow text-xl" style="color:var(--caramel)">▾</span>
+          </summary>
+          <p class="mt-4 leading-relaxed" style="color:#6b4226">We currently have locations in Bacoor, Imus, and Dasmariñas, Cavite. More branches opening soon! Follow us on Facebook for updates.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTERACTIVE GAME ── -->
+  <section id="game" class="py-24 px-6" style="background:var(--brown)">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="mb-10 fade-in">
+        <h2 class="text-5xl mb-4" style="color:var(--cream)">🎮 SipLab <span style="color:var(--caramel)">Catcher</span></h2>
+        <p style="color:#c9a882">Move your tray to catch the falling drinks! Miss 3 and it's game over.</p>
+      </div>
+      <div class="fade-in">
+        <!-- Scoreboard -->
+        <div class="flex justify-center gap-10 mb-6 text-lg font-medium" style="color:var(--cream)">
+          <span>Score: <strong id="scoreDisplay" style="color:var(--caramel)">0</strong></span>
+          <span>Lives: <strong id="livesDisplay" style="color:#e8b4a0">❤️❤️❤️</strong></span>
+          <span>Level: <strong id="levelDisplay" style="color:var(--caramel)">1</strong></span>
+        </div>
+        <canvas id="gameCanvas" width="520" height="440"></canvas>
+        <div id="gameMessage" class="mt-6 text-xl font-medium" style="color:var(--caramel)">Move your mouse over the game area to start!</div>
+        <button id="restartBtn" class="mt-4 hidden px-8 py-3 rounded-full font-medium text-white" style="background:var(--caramel)" onclick="startGame()">Play Again</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ── -->
+  <footer class="py-10 px-6 text-center" style="background:#1a0a00">
+    <div class="mb-4 flex justify-center gap-4 text-2xl">
+      <span>🧋</span><span>☕</span><span>🍵</span>
+    </div>
+    <p class="text-lg mb-1" style="font-family:'Playfair Display',serif; color:var(--cream)">SipLab</p>
+    <p class="text-sm" style="color:#886644">© 2025 SipLab Milk Tea & Coffee Bar. All rights reserved.</p>
+    <p class="text-xs mt-2" style="color:#664422">Bacoor, Cavite · Facebook: /SipLabCafe · 0917-SIP-LABS</p>
+  </footer>
+
+  <!-- ── SCRIPTS ── -->
+  <script>
+    // ── Fade-in on scroll ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ── GAME ENGINE ──
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const DRINKS = ['🧋','☕','🍵','🍓','🍫','🥭'];
+    const BOMB = '💣';
+    const TRAY_W = 90, TRAY_H = 14;
+    const TRAY_Y = canvas.height - 30;
+
+    let trayX, items, score, lives, gameRunning, level, frameCount, animFrame;
+    let mouseX = canvas.width / 2;
+
+    canvas.addEventListener('mousemove', e => {
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.clientX - rect.left;
+    });
+
+    canvas.addEventListener('touchmove', e => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      mouseX = e.touches[0].clientX - rect.left;
+    }, { passive: false });
+
+    function startGame() {
+      trayX = canvas.width / 2 - TRAY_W / 2;
+      items = [];
+      score = 0;
+      lives = 3;
+      level = 1;
+      frameCount = 0;
+      gameRunning = true;
+      document.getElementById('gameMessage').textContent = '';
+      document.getElementById('restartBtn').classList.add('hidden');
+      if (animFrame) cancelAnimationFrame(animFrame);
+      gameLoop();
+    }
+
+    function spawnItem() {
+      const isBomb = Math.random() < 0.15;
+      items.push({
+        x: 20 + Math.random() * (canvas.width - 60),
+        y: -30,
+        emoji: isBomb ? BOMB : DRINKS[Math.floor(Math.random() * DRINKS.length)],
+        bomb: isBomb,
+        speed: 2.5 + level * 0.4 + Math.random() * 1.5,
+        size: 28,
+        spin: (Math.random() - 0.5) * 0.04
+      });
+    }
+
+    function updateScore() {
+      document.getElementById('scoreDisplay').textContent = score;
+      const hearts = ['','❤️','❤️❤️','❤️❤️❤️'];
+      document.getElementById('livesDisplay').textContent = lives > 0 ? hearts[lives] : '💀';
+      document.getElementById('levelDisplay').textContent = level;
+    }
+
+    function drawRoundedRect(x, y, w, h, r, fill) {
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function gameLoop() {
+      frameCount++;
+      level = 1 + Math.floor(score / 8);
+
+      // Spawn rate decreases as level rises
+      const spawnRate = Math.max(40, 90 - level * 8);
+      if (frameCount % spawnRate === 0) spawnItem();
+
+      // Clear
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Background starfield
+      ctx.fillStyle = '#1a0a00';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Particles / stars
+      ctx.fillStyle = 'rgba(255,220,150,0.15)';
+      for (let i = 0; i < 30; i++) {
+        const sx = (i * 137 + frameCount * 0.3) % canvas.width;
+        const sy = (i * 97 + frameCount * 0.1) % canvas.height;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Tray
+      trayX = Math.max(0, Math.min(canvas.width - TRAY_W, mouseX - TRAY_W / 2));
+      drawRoundedRect(trayX, TRAY_Y, TRAY_W, TRAY_H, 6, '#c07941');
+      drawRoundedRect(trayX + 4, TRAY_Y + 2, TRAY_W - 8, TRAY_H - 4, 4, '#e8a050');
+
+      // Update + draw items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed;
+
+        // Draw emoji
+        ctx.font = `${it.size}px serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(it.emoji, it.x, it.y);
+
+        // Collision with tray
+        if (it.y + 4 >= TRAY_Y && it.y - it.size / 2 <= TRAY_Y + TRAY_H &&
+            it.x >= trayX - 10 && it.x <= trayX + TRAY_W + 10) {
+          if (it.bomb) {
+            lives = Math.max(0, lives - 1);
+            // Flash red
+            ctx.fillStyle = 'rgba(255,50,50,0.3)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          } else {
+            score++;
+          }
+          items.splice(i, 1);
+          updateScore();
+          continue;
+        }
+
+        // Missed (hit ground)
+        if (it.y > canvas.height + 30) {
+          if (!it.bomb) {
+            lives = Math.max(0, lives - 1);
+            updateScore();
+          }
+          items.splice(i, 1);
+        }
+      }
+
+      // Score display on canvas
+      ctx.fillStyle = '#c07941';
+      ctx.font = 'bold 14px DM Sans, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(`Level ${level}`, 10, 22);
+
+      if (lives <= 0) {
+        endGame();
+        return;
+      }
+
+      animFrame = requestAnimationFrame(gameLoop);
+    }
+
+    function endGame() {
+      gameRunning = false;
+      cancelAnimationFrame(animFrame);
+
+      // Dark overlay
+      ctx.fillStyle = 'rgba(0,0,0,0.7)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#c07941';
+      ctx.font = 'bold 42px Playfair Display, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Game Over!', canvas.width / 2, 180);
+
+      ctx.fillStyle = '#fdf6ee';
+      ctx.font = '22px DM Sans, sans-serif';
+      ctx.fillText(`Final Score: ${score}`, canvas.width / 2, 240);
+
+      ctx.font = '16px DM Sans, sans-serif';
+      ctx.fillStyle = '#c9a882';
+      ctx.fillText(score < 5 ? 'Keep practicing! ☕' : score < 15 ? 'Nice sipping skills! 🧋' : 'SipLab Champion! 🏆', canvas.width / 2, 290);
+
+      document.getElementById('restartBtn').classList.remove('hidden');
+      document.getElementById('gameMessage').textContent = '';
+    }
+
+    // Draw waiting screen
+    (function drawWait() {
+      ctx.fillStyle = '#1a0a00';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#c07941';
+      ctx.font = 'bold 20px Playfair Display, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🧋 SipLab Catcher', canvas.width / 2, canvas.height / 2 - 20);
+      ctx.fillStyle = '#c9a882';
+      ctx.font = '14px DM Sans, sans-serif';
+      ctx.fillText('Move your mouse over this area to start', canvas.width / 2, canvas.height / 2 + 20);
+    })();
+
+    // Start on first mouse enter
+    canvas.addEventListener('mouseenter', () => {
+      if (!gameRunning) startGame();
+    }, { once: true });
+  </script>
+</body>
+</html>
